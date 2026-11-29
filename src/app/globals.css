@@ -180,6 +180,13 @@
   --geser-muncul: 1.5rem;
   --ukuran-logo: 1.75rem;
   --huruf-logo: "Montserrat", var(--font-sans);
+  --ukuran-kata-logo: 1.0625rem;
+  --ukuran-kata-logo-lebar: 1.1875rem;
+  --spasi-huruf-logo: 0.01em;
+  --ukuran-slogan-logo: 0.625rem;
+  --spasi-huruf-slogan: 0.24em;
+  --jarak-slogan-logo: 0.3em;
+  --offset-garis-aktif: 0.4em;
   --ukuran-cip-nomor: 1.5rem;
   --lebar-ilustrasi: 10rem;
   --kabur-bilah: 8px;
@@ -464,9 +471,9 @@ a:hover {
 
 .logo-kata {
   font-family: var(--huruf-logo);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: var(--ukuran-kata-logo);
+  font-weight: var(--tebal-tebal);
+  letter-spacing: var(--spasi-huruf-logo);
   text-transform: uppercase;
 }
 
@@ -480,7 +487,7 @@ a:hover {
   }
 
   .logo-kata {
-    font-size: 1.1875rem;
+    font-size: var(--ukuran-kata-logo-lebar);
   }
 }
 
@@ -490,11 +497,11 @@ a:hover {
 }
 
 .logo-slogan {
-  margin-top: 0.3em;
+  margin-top: var(--jarak-slogan-logo);
   color: var(--warna-teks-redup);
-  font-size: 0.625rem;
+  font-size: var(--ukuran-slogan-logo);
   font-weight: var(--tebal-sedang);
-  letter-spacing: 0.24em;
+  letter-spacing: var(--spasi-huruf-slogan);
   text-transform: uppercase;
 }
 
@@ -550,7 +557,7 @@ a:hover {
   text-decoration: underline;
   text-decoration-color: var(--warna-aksen-terang);
   text-decoration-thickness: var(--tebal-garis);
-  text-underline-offset: 0.4em;
+  text-underline-offset: var(--offset-garis-aktif);
 }
 
 .tombol-menu[aria-expanded="true"] {
