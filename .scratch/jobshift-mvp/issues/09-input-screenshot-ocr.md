@@ -4,14 +4,14 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** selesai
 
 - [x] Menerima PNG/JPG/WebP ≤ 5 MB; file lain atau yang lebih besar ditolak dengan pesan yang jelas
 - [x] Tesseract.js `ind`+`eng` berjalan di Web Worker dengan data bahasa yang di-host sendiri; tidak ada request gambar ke server (dicek di tab Network)
 - [x] Indikator progres OCR bisa diakses screen reader
 - [x] Hasil OCR mengisi kotak teks yang bisa diedit, dengan penghitung; teks > 3.000 karakter tidak dipotong otomatis
 - [x] OCR gagal atau hasilnya kosong → pengguna diarahkan untuk menempel teks
-- [ ] Waktu OCR diukur di satu HP kelas menengah dan dicatat (target < 15 detik)
+- [x] Waktu OCR diukur di satu HP kelas menengah dan dicatat (target < 15 detik): 5,11 dan 5,27 detik di Redmi Note 13 Pro, lihat "Waktu OCR"
 
 ## Comments
 
@@ -34,7 +34,17 @@ Diukur di Chrome desktop (laptop pengembang, panel browser tersembunyi), screens
 | Gambar yang sama diperkecil ke 720×1600 | 666 karakter | 5,2 detik |
 | 1400×3940 PNG, 80 baris (kasus ekstrem) | 5.919 karakter | 41 detik |
 
-**Belum diukur di HP kelas menengah.** Agen tidak punya akses ke HP. Perlu diukur manual oleh manusia: buka URL deploy di Chrome Android, unggah screenshot lowongan asli ±20 baris, ukur dari memilih file sampai teks muncul di kotak (pertama kali dan kedua kali), lalu tulis hasilnya di sini. Dari angka desktop di atas, screenshot penuh di HP bisa mendekati atau melewati target 15 detik. Memperkecil gambar hanya menghemat ±1 detik, jadi belum diterapkan.
+**HP kelas menengah (Zamil, 29 November 2026).** Diukur di https://job-shift-navy.vercel.app (production dari `main` `97fbfb9`) dengan Chrome Android di tab Samaran baru, memakai stopwatch dari pemilih file tertutup ("Menyiapkan pembaca teks…" muncul) sampai teks masuk ke kotak bersama pesan "Teks dari screenshot sudah masuk ke kotak teks…". Screenshot uji dibuat dari `data/dev.jsonl` oleh `scripts/buat-screenshot-uji-ocr.mjs` dan disimpan di luar `public/`: [09-ocr-uji-1-palsu.png](../audit-m3/gambar/09-ocr-uji-1-palsu.png) dan [09-ocr-uji-2-asli.png](../audit-m3/gambar/09-ocr-uji-2-asli.png).
+
+| HP | Percobaan | Gambar | Teks | Waktu |
+|---|---|---|---|---|
+| Redmi Note 13 Pro | A1, pertama kali (tab Samaran baru, data bahasa belum di-cache) | 09-ocr-uji-1-palsu.png, 1080×2400, 16 baris isi (`dev-002` + `dev-006`) | 535 karakter | 5,11 detik |
+| Redmi Note 13 Pro | A2, kedua kali (tab yang sama, tanpa muat ulang) | 09-ocr-uji-2-asli.png, 1080×2400, 21 baris isi (`dev-007` + `dev-009`) | 595 karakter | 5,27 detik |
+
+- Kedua angka di bawah target 15 detik, jadi kriteria terpenuhi.
+- Hasil OCR kedua gambar terbaca benar semua menurut penguji.
+- Langkah ukur meminta data seluler. Jenis jaringan, operator, kekuatan sinyal, versi Android, dan versi Chrome tidak dilaporkan. Putaran B (urutan gambar ditukar) tidak dijalankan.
+- Pertama kali dan kedua kali hampir sama (5,11 dan 5,27 detik). Kemungkinan besar pengunduhan core dan data bahasa (±8 MB) bukan penentu utama waktu di HP ini. Gambar kedua juga sedikit lebih panjang.
 
 ### Catatan untuk tiket lain
 
