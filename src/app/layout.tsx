@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { TAGLINE } from "@/ui/salinan";
 import { DESKRIPSI } from "@/ui/salinan-beranda";
 import "./globals.css";
@@ -16,6 +17,12 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  // DM Sans dipakai di atas lipatan, jadi diminta sedini mungkin.
+  preload("/fonts/dm-sans-latin-wght.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
   return (
     <html lang="id">
       <body>{children}</body>

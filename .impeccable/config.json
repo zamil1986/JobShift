@@ -2,13 +2,6 @@
   "detector": {
     "ignoreRules": [],
     "ignoreFiles": [],
-    "ignoreValues": [
-      {
-        "rule": "overused-font",
-        "value": "montserrat",
-        "createdAt": "2026-11-29T04:49:17.143Z",
-        "reason": "agent decided: the user-supplied JobShift logo uses a Montserrat-style wordmark; Montserrat is used only for the logo word (DESIGN.md Typography, Logo)"
-      }
-    ]
+    "ignoreValues": []
   }
 }

@@ -31,58 +31,58 @@ colors:
   warna-galat: "#fca5a5"
 typography:
   display:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(2.375rem, 1.6rem + 3.6vw, 4rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   headline:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.75rem, 1.3rem + 2vw, 2.75rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   label-kata:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.625rem, 1.4rem + 1vw, 2rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   angka:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(2.25rem, 1.8rem + 2vw, 3rem)"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.025em"
     fontFeature: "tnum"
   title:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.15
   lead:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)"
     fontWeight: 400
     lineHeight: 1.6
   body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.2
   logo:
-    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontFamily: "DM Sans, system-ui, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.01em"
   logo-slogan:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "DM Sans, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.625rem"
     fontWeight: 500
     lineHeight: 1
@@ -186,7 +186,7 @@ Nadanya tenang dan jelas, bukan menakut-nakuti. Bahaya tidak diteriakkan dengan 
 - Permukaan gelap berbingkai gradien 1 px, bukan bayangan, sebagai pemisah utama.
 - Satu panel alat bercahaya navy sebagai pusat halaman; hasil cek muncul di panel yang sama.
 - Label hasil dibedakan tiga kali: warna pastel, bentuk ikon, dan kata.
-- Huruf sans sistem yang rapat (spasi huruf judul -0,025em).
+- Huruf DM Sans yang rapat (spasi huruf judul -0,025em).
 
 ## Colors
 
@@ -228,10 +228,10 @@ Palet gelap satu aksen dari logo: abu-navy untuk ruang dan teks, hijau untuk aks
 
 ## Typography
 
-**Display Font:** sans sistem (`system-ui`, `-apple-system`, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif)
+**Display Font:** DM Sans variable (di-host sendiri di `public/fonts`, subset Latin, OFL), dengan cadangan sans sistem (`system-ui`, `-apple-system`, Segoe UI, Roboto, Noto Sans, Helvetica Neue, Arial, sans-serif)
 **Body Font:** sama
 
-**Character:** Satu keluarga sans sistem dipakai untuk semuanya, jadi tampil sebagai Roboto di Android dan SF di iOS. Karakter datang dari ukuran, ketebalan 600–700, spasi huruf judul yang dirapatkan, dan gradien di judul.
+**Character:** Satu keluarga, DM Sans, dipakai untuk semuanya termasuk logo, jadi tampil sama di Android, iOS, dan desktop. Hanya gaya tegak yang dimuat; miring dibuat browser. Karakter datang dari ukuran, ketebalan 600–700, spasi huruf judul yang dirapatkan, dan gradien di judul.
 
 ### Hierarchy
 - **Display** (600, `clamp(2.375rem, 1.6rem + 3.6vw, 4rem)`, 1.15): judul pembuka, bergradien dan berkilau.
@@ -242,7 +242,7 @@ Palet gelap satu aksen dari logo: abu-navy untuk ruang dan teks, hijau untuk aks
 - **Lead** (400, `clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)`, 1.6): subjudul pembuka dan pengantar bagian, dengan lebar 38ch dan 46ch.
 - **Body** (400, 1rem, 1.6): semua isi. Penghitung karakter, Skor, dan angka legenda memakai angka tabular.
 - **Label** (600, 1rem, 1.2): tombol dan cip.
-- **Logo** (Montserrat 700, kapital lewat CSS, 1.0625rem di HP dan 1.1875rem mulai 48rem): hanya kata "JOBSHIFT" di logo, sesuai logo resmi. Montserrat di-host sendiri (`public/fonts`, subset Latin, OFL) dan tidak dipakai di luar logo. Slogan "JOB VERIFICATION" (0.625rem, spasi 0.24em, Teks Redup) hanya di logo kaki halaman.
+- **Logo** (DM Sans 700, kapital lewat CSS, 1.0625rem di HP dan 1.1875rem mulai 48rem): hanya kata "JOBSHIFT" di logo, sesuai logo resmi. Slogan "JOB VERIFICATION" (0.625rem, spasi 0.24em, Teks Redup) hanya di logo kaki halaman.
 
 ### Named Rules
 **The Kalimat Utuh Rule.** Judul dua kalimat dipecah per kalimat, satu kalimat per baris (`display: block` per kalimat), dan semua judul memakai `text-wrap: balance`. Baris tidak pernah patah di tengah kalimat pada layar sempit.

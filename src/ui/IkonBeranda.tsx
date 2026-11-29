@@ -37,7 +37,7 @@ export function TandaJobShift({ className }: PropsSvg) {
 }
 
 /**
- * Logo lengkap: tanda dan kata "JOBSHIFT" (Montserrat 700, "SHIFT" hijau).
+ * Logo lengkap: tanda dan kata "JOBSHIFT" (DM Sans 700, "SHIFT" hijau).
  * Nama tetap dibacakan "JobShift"; huruf kapital hanya lewat CSS.
  */
 export function LogoJobShift({ slogan = false }: { slogan?: boolean }) {
