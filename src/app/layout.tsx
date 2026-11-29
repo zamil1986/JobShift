@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // Warna bilah browser di Android. Meta tag tidak bisa membaca var(), jadi
 // nilainya disalin dari --warna-latar di globals.css; ubah keduanya bersama.
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  themeColor: "#04101d",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

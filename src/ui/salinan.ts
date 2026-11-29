@@ -43,6 +43,10 @@ export const JUDUL_LANGKAH_DARURAT = "Kalau sudah telanjur";
 export const JUDUL_SUDAH_TRANSFER = "Sudah telanjur transfer?";
 export const JUDUL_SUDAH_KIRIM_DATA = "Sudah telanjur kirim data?";
 
+/** Judul jalur unggah dan teks tombolnya. Pengganti teks bawaan browser ("Choose File"). */
+export const JUDUL_UNGGAH = "Atau unggah screenshot lowongan";
+export const TOMBOL_UNGGAH = "Pilih screenshot";
+
 /** Petunjuk di bawah tombol unggah screenshot (FR-02). */
 export const PETUNJUK_SCREENSHOT =
   "PNG, JPG, atau WebP, maksimal 5 MB. Gambar dibaca di perangkat kamu dan tidak dikirim ke mana pun.";

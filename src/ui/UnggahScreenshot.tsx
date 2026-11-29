@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import { PANJANG_MAKS, panjangTeks } from "@/cek/panjang";
 import { TIPE_GAMBAR_DITERIMA, periksaGambar } from "./gambar";
+import { IkonUnggah } from "./IkonBeranda";
 import { PROGRES_AWAL, bacaScreenshot, type Progres } from "./ocr";
 import {
   PESAN_GAMBAR,
@@ -11,6 +12,8 @@ import {
   PESAN_OCR_KOSONG,
   PESAN_OCR_TERLALU_PANJANG,
   PETUNJUK_SCREENSHOT,
+  JUDUL_UNGGAH,
+  TOMBOL_UNGGAH,
 } from "./salinan";
 
 type Props = {
@@ -34,6 +37,8 @@ export function UnggahScreenshot({ teks, onTeks, onSibuk }: Props) {
   const pembatal = useRef<AbortController | null>(null);
 
   const idBerkas = useId();
+  const idJudul = useId();
+  const idTombol = useId();
   const idPetunjuk = useId();
   const idStatus = useId();
   const idGalat = useId();
@@ -92,18 +97,27 @@ export function UnggahScreenshot({ teks, onTeks, onSibuk }: Props) {
 
   return (
     <>
-      <label htmlFor={idBerkas} className="label-kotak label-unggah">
-        Atau unggah screenshot lowongan
-      </label>
+      <p id={idJudul} className="label-kotak">
+        {JUDUL_UNGGAH}
+      </p>
+      {/* Input asli tetap ada dan bisa difokus, tapi tersembunyi: teks bawaan
+          browser ("Choose File / No file chosen") berbahasa Inggris. Label di
+          bawahnya yang tampil sebagai tombol. */}
       <input
         id={idBerkas}
+        className="sr-only input-berkas"
         type="file"
         accept={TIPE_GAMBAR_DITERIMA}
         onChange={pilihBerkas}
         disabled={progres !== null}
+        aria-labelledby={`${idJudul} ${idTombol}`}
         aria-describedby={dijelaskanOleh}
         aria-invalid={galat ? true : undefined}
       />
+      <label id={idTombol} htmlFor={idBerkas} className="tombol tombol-kedua tombol-unggah">
+        <IkonUnggah />
+        {TOMBOL_UNGGAH}
+      </label>
       <p id={idPetunjuk} className="disclaimer">
         {PETUNJUK_SCREENSHOT}
       </p>

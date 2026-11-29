@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -50 332 332">
+  <style>.biru{stroke:#1F4B73}.isi{fill:#1F4B73}@media (prefers-color-scheme:dark){.biru{stroke:#F9FAFB}.isi{fill:#F9FAFB}}</style>
+  <g class="biru" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M163 44V27a12 12 0 0 1 12-12h59a12 12 0 0 1 12 12v17" stroke-width="15"/>
+    <path d="M150 52h137a14 14 0 0 1 14 14v121a14 14 0 0 1-14 14H205" stroke-width="17"/>
+    <path d="M84 201h63" stroke-width="17"/>
+    <path d="M170 124l26 8 104-32" stroke-width="12"/>
+    <circle cx="82" cy="105" r="70" stroke-width="19"/>
+    <path d="M133 160l59 59" stroke-width="20"/>
+  </g>
+  <rect x="186" y="117" width="28" height="34" rx="6" class="isi"/>
+  <path d="M44 106l25 25 52-53" fill="none" stroke="#3BAE8A" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

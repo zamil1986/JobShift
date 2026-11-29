@@ -1,5 +1,6 @@
-/* JobShift — gaya landing gelap-indigo (referensi pengguna: Cruip Open React
-   Template). Latar hampir hitam kebiruan, cahaya indigo kabur, judul gradien
+/* JobShift — gaya landing gelap navy-hijau. Warna dari logo resmi, susunan
+   dari referensi pengguna (Cruip Open React Template). Latar navy sangat
+   gelap, cahaya navy kabur, judul gradien
    yang berkilau, kartu gelap berbingkai gradien dengan sorotan kursor.
    Arah lengkap: .impeccable/surfaces/src-app-page-tsx.md.
 
@@ -10,30 +11,44 @@
    Semua warna, jarak, radius, dan ukuran huruf didefinisikan sekali di :root.
    Aturan di bawahnya hanya memakai var(--…), tanpa literal warna. */
 
+/* Montserrat 700 (OFL), subset Latin, hanya untuk kata logo. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/montserrat-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
 
-  /* Skala abu dan indigo */
-  --abu-50: #f9fafb;
-  --abu-200: #e5e7eb;
-  --abu-300: #d1d5db;
-  --abu-400: #9ca3af;
-  --abu-500: #6b7280;
-  --abu-600: #4b5563;
-  --abu-700: #374151;
-  --abu-800: #1f2937;
-  --abu-900: #111827;
-  --abu-950: #030712;
-  --indigo-200: #c7d2fe;
-  --indigo-300: #a5b4fc;
-  --indigo-400: #818cf8;
-  --indigo-500: #6366f1;
-  --indigo-600: #4f46e5;
-  --indigo-tombol: #5a54ea;
+  /* Skala abu-navy dan hijau, diturunkan dari logo resmi (navy #1f4b73,
+     hijau #3bae8a). Abu condong ke navy supaya latar dan kartu senada logo. */
+  --abu-50: #f8fafc;
+  --abu-200: #e3e9ef;
+  --abu-300: #cfd8e2;
+  --abu-400: #9aaabd;
+  --abu-500: #66809b;
+  --abu-600: #3d5672;
+  --abu-700: #243b55;
+  --abu-800: #15283f;
+  --abu-900: #0b1b2e;
+  --abu-950: #04101d;
+  --navy-merek: #1f4b73;
+  --navy-cahaya: #2b6aa3;
+  --hijau-200: #b9ecd9;
+  --hijau-300: #82d9b8;
+  --hijau-400: #52c49d;
+  /* Hijau logo: centang tanda, "SHIFT", dan puncak gradien tombol utama. */
+  --hijau-merek: #3bae8a;
+  --hijau-500: var(--hijau-merek);
+  --hijau-600: #2a9171;
 
   /* Peran warna */
   --warna-latar: var(--abu-950);
-  --warna-latar-dalam: #0a0f1d;
+  --warna-latar-dalam: #071526;
   --warna-permukaan: var(--abu-900);
   --warna-permukaan-2: var(--abu-800);
   --warna-garis: var(--abu-800);
@@ -41,12 +56,12 @@
   --warna-garis-kontrol: var(--abu-500);
   --warna-teks: var(--abu-200);
   --warna-teks-kuat: var(--abu-50);
-  --warna-teks-redup: #8f98b8;
-  --warna-aksen: var(--indigo-500);
-  --warna-aksen-terang: var(--indigo-300);
-  --warna-aksen-teks: #ffffff;
-  --warna-fokus: var(--indigo-300);
-  --warna-tautan: var(--indigo-300);
+  --warna-teks-redup: #93a5ba;
+  --warna-aksen: var(--hijau-500);
+  --warna-aksen-terang: var(--hijau-300);
+  --warna-aksen-teks: var(--abu-950);
+  --warna-fokus: var(--hijau-300);
+  --warna-tautan: var(--hijau-300);
   --warna-mati-latar: var(--abu-800);
   --warna-mati-teks: var(--abu-400);
   --warna-sorotan-latar: #fcd34d;
@@ -59,8 +74,9 @@
   --warna-cap-bahaya: #fca5a5;
 
   /* Campuran turunan */
-  --cahaya-indigo: color-mix(in srgb, var(--indigo-500) 38%, transparent);
-  --cahaya-indigo-lemah: color-mix(in srgb, var(--indigo-500) 16%, transparent);
+  /* Cahaya latar navy dari logo; hijau hanya untuk aksen. */
+  --cahaya-navy: color-mix(in srgb, var(--navy-cahaya) 45%, transparent);
+  --cahaya-navy-lemah: color-mix(in srgb, var(--navy-cahaya) 18%, transparent);
   --kilap-dalam: color-mix(in srgb, var(--abu-50) 16%, transparent);
   --bilah-latar: color-mix(in srgb, var(--abu-900) 90%, transparent);
   --kartu-latar: color-mix(in srgb, var(--abu-900) 55%, var(--abu-950));
@@ -73,25 +89,25 @@
   --bingkai-gradien-aksen: linear-gradient(
     to right,
     var(--abu-800),
-    var(--indigo-500),
+    var(--hijau-500),
     var(--abu-800)
   );
   --gradien-judul: linear-gradient(
     to right,
     var(--abu-200),
-    var(--indigo-200),
+    var(--hijau-200),
     var(--abu-50),
-    var(--indigo-300),
+    var(--hijau-300),
     var(--abu-200)
   );
-  --gradien-tombol: linear-gradient(to top, var(--indigo-600), var(--indigo-tombol));
+  --gradien-tombol: linear-gradient(to top, var(--hijau-600), var(--hijau-500));
   --gradien-tombol-kedua: linear-gradient(
     to bottom,
     var(--abu-800),
     color-mix(in srgb, var(--abu-800) 60%, transparent)
   );
   --bayangan-panel:
-    0 24px 80px -24px var(--cahaya-indigo), 0 2px 8px var(--bayangan-hitam);
+    0 24px 80px -24px var(--cahaya-navy), 0 2px 8px var(--bayangan-hitam);
 
   /* Jarak (skala 4 px) */
   --jarak-1: 0.25rem;
@@ -145,6 +161,7 @@
   --ikon-fitur: 1.75rem;
   --tinggi-bilah: 3.5rem;
   --lebar-halaman: 72rem;
+  --lebar-sekat-baca: 48rem;
   --lebar-alat: 40rem;
   --lebar-kepala-bagian: 44rem;
   --lebar-daftar-modus: 60rem;
@@ -162,6 +179,7 @@
   --tinggi-cahaya: 36rem;
   --geser-muncul: 1.5rem;
   --ukuran-logo: 1.75rem;
+  --huruf-logo: "Montserrat", var(--font-sans);
   --ukuran-cip-nomor: 1.5rem;
   --lebar-ilustrasi: 10rem;
   --kabur-bilah: 8px;
@@ -276,7 +294,7 @@ a:hover {
   }
 }
 
-/* Judul bergradien abu-indigo. Teks tetap teks; warnanya dari latar yang
+/* Judul bergradien abu-hijau. Teks tetap teks; warnanya dari latar yang
    dipotong ke bentuk huruf. */
 .judul-kilau {
   color: transparent;
@@ -301,7 +319,7 @@ a:hover {
   border: var(--tebal-garis-halus) solid transparent;
 }
 
-/* Cahaya indigo kabur di belakang pembuka dan kaki halaman. */
+/* Cahaya navy kabur di belakang pembuka dan kaki halaman. */
 /* Elemennya selebar layar; hanya gradiennya yang berukuran tetap di tengah,
    supaya cahaya tidak pernah membuat halaman lebih lebar dari layar HP. */
 .cahaya-atas,
@@ -313,8 +331,8 @@ a:hover {
   pointer-events: none;
   background: radial-gradient(
       closest-side,
-      var(--cahaya-indigo),
-      var(--cahaya-indigo-lemah) 55%,
+      var(--cahaya-navy),
+      var(--cahaya-navy-lemah) 55%,
       transparent
     )
     50% 50% / var(--lebar-cahaya) 100% no-repeat;
@@ -402,6 +420,7 @@ a:hover {
 }
 
 .bilah {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -430,21 +449,133 @@ a:hover {
   text-decoration: none;
 }
 
+/* Logo: tanda (rasio 320 : 232) dan kata "JOBSHIFT" bergaya logo resmi. */
 .logo-tanda {
-  width: var(--ukuran-logo);
+  flex: none;
+  width: calc(var(--ukuran-logo) * 320 / 232);
   height: var(--ukuran-logo);
+  color: var(--warna-teks-kuat);
 }
 
-.nav-situs {
+.logo-teks {
+  display: grid;
+  line-height: 1;
+}
+
+.logo-kata {
+  font-family: var(--huruf-logo);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.logo-shift {
+  color: var(--hijau-merek);
+}
+
+@media (min-width: 48rem) {
+  .logo {
+    --ukuran-logo: 2rem;
+  }
+
+  .logo-kata {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Logo di kaki halaman diberi jarak dari tagline di bawahnya. */
+.kaki-merek .logo {
+  margin-bottom: var(--jarak-3);
+}
+
+.logo-slogan {
+  margin-top: 0.3em;
+  color: var(--warna-teks-redup);
+  font-size: 0.625rem;
+  font-weight: var(--tebal-sedang);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.nav-utama {
   display: flex;
+  align-items: center;
   gap: var(--jarak-2);
+}
+
+/* Tautan halaman. Di HP ada di balik tombol Menu sebagai panel di bawah
+   bilah; mulai 56rem tampil sebaris dan tombol Menu hilang. */
+.nav-halaman {
+  display: none;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Di layar sempit bilah dan kedua tombolnya dirapatkan supaya logo, Cara
-   kerja, dan Cek sekarang muat sebaris di 360 px. */
+.nav-halaman[data-terbuka] {
+  position: absolute;
+  top: calc(100% + var(--jarak-2));
+  inset-inline: 0;
+  display: grid;
+  gap: var(--jarak-1);
+  padding: var(--jarak-2);
+  background:
+    linear-gradient(var(--warna-permukaan), var(--warna-permukaan)) padding-box,
+    var(--bingkai-gradien) border-box;
+  border: var(--tebal-garis-halus) solid transparent;
+  border-radius: var(--radius-besar);
+}
+
+.nav-tautan,
+.nav-tautan:visited {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding-inline: var(--jarak-3);
+  color: var(--abu-300);
+  font-weight: var(--tebal-sedang);
+  text-decoration: none;
+  border-radius: var(--radius-kecil);
+}
+
+.nav-tautan:hover {
+  color: var(--warna-teks-kuat);
+  background: var(--warna-permukaan-2);
+}
+
+/* Halaman yang sedang dibuka: teks kuat dengan garis bawah hijau. */
+.nav-tautan[aria-current="page"] {
+  color: var(--warna-teks-kuat);
+  text-decoration: underline;
+  text-decoration-color: var(--warna-aksen-terang);
+  text-decoration-thickness: var(--tebal-garis);
+  text-underline-offset: 0.4em;
+}
+
+.tombol-menu[aria-expanded="true"] {
+  color: var(--warna-teks-kuat);
+}
+
+@media (min-width: 56rem) {
+  .nav-halaman,
+  .nav-halaman[data-terbuka] {
+    position: static;
+    display: flex;
+    gap: var(--jarak-1);
+    margin-right: var(--jarak-2);
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .tombol-menu {
+    display: none;
+  }
+}
+
+/* Di layar sempit bilah dirapatkan supaya logo, Menu, dan Cek sekarang
+   muat sebaris di 360 px. */
 @media (max-width: 24.99rem) {
   .kepala-situs {
     padding-inline: var(--jarak-2);
@@ -454,11 +585,11 @@ a:hover {
     padding-left: var(--jarak-2);
   }
 
-  .nav-situs {
+  .nav-utama {
     gap: var(--jarak-1);
   }
 
-  .nav-situs .tombol-kecil {
+  .nav-utama .tombol-kecil {
     padding-inline: calc(var(--jarak-2) * 0.75);
   }
 }
@@ -490,9 +621,18 @@ a:hover {
   font-size: var(--ukuran-lead);
 }
 
+/* Pembuka halaman tanpa panel alat: bagian pertama langsung menyusul. */
+.pembuka-halaman {
+  padding-bottom: var(--jarak-4);
+}
+
 @media (min-width: 48rem) {
   .pembuka {
     padding: var(--jarak-8) var(--jarak-6) var(--jarak-9);
+  }
+
+  .pembuka-halaman {
+    padding-bottom: var(--jarak-6);
   }
 
   .pembuka-sub {
@@ -587,9 +727,50 @@ textarea[aria-invalid="true"] {
   font-weight: var(--tebal-semi);
 }
 
-/* Contoh siap pakai: tombol kedua yang membungkus ke baris baru di HP. */
+/* Jalur lain (unggah screenshot dan contoh) ada di bawah tombol Cek,
+   dipisah garis tipis, supaya kotak tempel dan Cek muat di layar pertama. */
+.jalur-lain {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-2);
+  margin-top: var(--jarak-3);
+  padding-top: var(--jarak-4);
+  border-top: var(--tebal-garis-halus) solid var(--warna-garis);
+}
+
+/* Tombol pilih screenshot: label bergaya tombol kedua untuk input berkas
+   yang disembunyikan. Fokus dan status nonaktif input dipantulkan ke label. */
+.tombol-unggah {
+  align-self: flex-start;
+}
+
+.tombol-unggah svg {
+  flex: none;
+  color: var(--hijau-400);
+}
+
+.input-berkas:focus-visible + .tombol-unggah {
+  outline: var(--tebal-fokus) solid var(--warna-fokus);
+  outline-offset: var(--offset-fokus);
+}
+
+.input-berkas:hover:not(:disabled) + .tombol-unggah {
+  color: var(--warna-teks-kuat);
+}
+
+.input-berkas:disabled + .tombol-unggah {
+  color: var(--warna-mati-teks);
+  cursor: progress;
+}
+
+.input-berkas:disabled + .tombol-unggah svg {
+  color: inherit;
+}
+
+/* Contoh siap pakai: kisi 2 × 2 sama lebar di semua layar, supaya tidak ada
+   cip yang tertinggal sendirian di baris kedua. */
 .grup-contoh {
-  margin-bottom: var(--jarak-3);
+  margin-top: var(--jarak-4);
 }
 
 .judul-contoh {
@@ -597,57 +778,21 @@ textarea[aria-invalid="true"] {
 }
 
 .daftar-contoh {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--jarak-2);
   margin: var(--jarak-2) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.daftar-contoh .tombol:disabled {
-  color: var(--warna-mati-teks);
-  cursor: progress;
-}
-
-/* Unggah screenshot: jalur kedua, dipisah garis tipis dari kotak tempel.
-   Tombol pilih berkas bergaya tombol kedua dengan target sentuh ≥ 44 px. */
-.label-unggah {
-  margin-top: var(--jarak-3);
-  padding-top: var(--jarak-4);
-  border-top: var(--tebal-garis-halus) solid var(--warna-garis);
-}
-
-.form-cek input[type="file"] {
+.daftar-contoh .tombol {
   width: 100%;
-  min-height: var(--target-min);
-  font: inherit;
-  font-size: var(--ukuran-isi);
-  color: var(--warna-teks-redup);
-  cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
 
-.form-cek input[type="file"]::file-selector-button {
-  min-height: var(--target-min);
-  margin-right: var(--jarak-3);
-  padding: var(--jarak-2) var(--jarak-4);
-  font: inherit;
-  font-weight: var(--tebal-semi);
-  color: var(--abu-300);
-  background:
-    var(--gradien-tombol-kedua) padding-box,
-    var(--bingkai-gradien) border-box;
-  border: var(--tebal-garis-halus) solid transparent;
-  border-radius: var(--radius-kecil);
-  cursor: pointer;
-}
-
-.form-cek input[type="file"]:hover:not(:disabled)::file-selector-button {
-  color: var(--warna-teks-kuat);
-}
-
-.form-cek input[type="file"]:disabled,
-.form-cek input[type="file"]:disabled::file-selector-button {
+.daftar-contoh .tombol:disabled {
   color: var(--warna-mati-teks);
   cursor: progress;
 }
@@ -882,17 +1027,19 @@ textarea[aria-invalid="true"] {
   display: grid;
   place-items: center;
   height: var(--kolom-nomor);
-  color: var(--warna-aksen-terang);
+  /* Netral, bukan hijau: hijau terbaca "aman" di daftar tanda bahaya. */
+  color: var(--warna-teks-kuat);
   font-weight: var(--tebal-semi);
   font-variant-numeric: tabular-nums;
-  background: color-mix(in srgb, var(--indigo-500) 18%, transparent);
+  background: var(--warna-permukaan-2);
   border-radius: var(--radius-kecil);
 }
 
 .kutipan {
   display: block;
   margin-top: var(--jarak-1);
-  color: var(--indigo-200);
+  color: var(--abu-300);
+  font-style: italic;
   font-weight: var(--tebal-biasa);
 }
 
@@ -904,7 +1051,7 @@ textarea[aria-invalid="true"] {
   border-radius: var(--radius);
 }
 
-/* Langkah: butir indigo kecil, tautan inline dengan area sentuh ≥ 44 px. */
+/* Langkah: butir hijau kecil, tautan inline dengan area sentuh ≥ 44 px. */
 .daftar-langkah {
   gap: var(--jarak-4);
   margin-top: var(--jarak-3);
@@ -1038,14 +1185,44 @@ textarea[aria-invalid="true"] {
 
 /* ---------- Bagian halaman ---------- */
 
+/* Ritme antarbagian: 6rem di HP, 8rem mulai 60rem (dua padding bertemu). */
 .bagian-halaman {
-  padding-block: var(--jarak-8);
+  padding-block: var(--jarak-7);
 }
 
 @media (min-width: 60rem) {
   .bagian-halaman {
-    padding-block: var(--jarak-9);
+    padding-block: var(--jarak-8);
   }
+}
+
+/* Halaman baca (Cara penilaian): satu kolom selebar ±70 karakter isi. */
+.sekat-baca {
+  max-width: var(--lebar-sekat-baca);
+}
+
+/* Bagian pertama tanpa judul sendiri (judulnya h1 pembuka): rapat ke atas. */
+.bagian-pertama {
+  padding-top: var(--jarak-5);
+}
+
+/* Fitur di halaman baca: dua kolom saja, karena sekatnya 48rem. */
+@media (min-width: 48rem) {
+  .sekat-baca .kisi-fitur {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--jarak-7) var(--jarak-6);
+  }
+}
+
+/* Kartu yang ditumpuk dalam satu bagian, dengan celah yang sama. */
+.tumpukan {
+  display: grid;
+  gap: var(--jarak-4);
+}
+
+.tumpukan > .pengantar-bagian {
+  margin: 0 auto var(--jarak-2);
+  text-align: center;
 }
 
 .kepala-bagian {
@@ -1120,7 +1297,7 @@ textarea[aria-invalid="true"] {
   opacity: 0;
   background: radial-gradient(
     circle var(--jari-sorot) at var(--sorot-x, 50%) var(--sorot-y, 0%),
-    var(--cahaya-indigo-lemah),
+    var(--cahaya-navy-lemah),
     transparent
   );
 }
@@ -1167,7 +1344,7 @@ textarea[aria-invalid="true"] {
 }
 
 .il-aktif {
-  stroke: var(--indigo-400);
+  stroke: var(--hijau-400);
 }
 
 .il-baris {
@@ -1178,7 +1355,7 @@ textarea[aria-invalid="true"] {
 }
 
 .il-baris-terang {
-  stroke: var(--indigo-200);
+  stroke: var(--hijau-200);
 }
 
 .il-baris-gelap {
@@ -1186,7 +1363,7 @@ textarea[aria-invalid="true"] {
 }
 
 .il-tombol {
-  fill: var(--indigo-500);
+  fill: var(--hijau-500);
 }
 
 .il-sorot {
@@ -1195,7 +1372,7 @@ textarea[aria-invalid="true"] {
 
 .il-garis-aksen {
   fill: none;
-  stroke: var(--indigo-300);
+  stroke: var(--hijau-300);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1211,11 +1388,11 @@ textarea[aria-invalid="true"] {
   gap: var(--jarak-2);
   margin-bottom: var(--jarak-3);
   padding: var(--jarak-1) var(--jarak-3) var(--jarak-1) var(--jarak-1);
-  color: var(--indigo-200);
+  color: var(--hijau-200);
   font-size: var(--ukuran-isi);
   font-weight: var(--tebal-semi);
   letter-spacing: normal;
-  background: color-mix(in srgb, var(--indigo-500) 14%, transparent);
+  background: color-mix(in srgb, var(--hijau-500) 14%, transparent);
   border-radius: var(--radius-bulat);
 }
 
@@ -1226,11 +1403,11 @@ textarea[aria-invalid="true"] {
   height: var(--ukuran-cip-nomor);
   color: var(--warna-aksen-teks);
   font-variant-numeric: tabular-nums;
-  background: var(--indigo-600);
+  background: var(--hijau-600);
   border-radius: var(--radius-bulat);
 }
 
-/* Fitur: kisi enam butir tanpa kartu, ikon garis indigo. */
+/* Fitur: kisi enam butir tanpa kartu, ikon garis hijau. */
 .kisi-fitur {
   display: grid;
   gap: var(--jarak-6);
@@ -1253,7 +1430,7 @@ textarea[aria-invalid="true"] {
   display: block;
   width: var(--ikon-fitur);
   height: var(--ikon-fitur);
-  color: var(--indigo-400);
+  color: var(--hijau-400);
 }
 
 @media (min-width: 40rem) {
@@ -1299,7 +1476,7 @@ textarea[aria-invalid="true"] {
   }
 
   .modus {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: 10rem minmax(0, 1fr);
     align-items: start;
     gap: var(--jarak-6);
     padding-block: var(--jarak-6);
@@ -1351,7 +1528,7 @@ textarea[aria-invalid="true"] {
   font-size: var(--ukuran-sedang);
 }
 
-.kartu-darurat h3 {
+.kartu-darurat :is(h2, h3) {
   font-size: var(--ukuran-besar);
   font-weight: var(--tebal-semi);
 }
@@ -1370,7 +1547,7 @@ textarea[aria-invalid="true"] {
   padding: var(--jarak-8) var(--jarak-5);
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 0%, var(--cahaya-indigo), transparent 70%) padding-box,
+    radial-gradient(ellipse at 50% 0%, var(--cahaya-navy), transparent 70%) padding-box,
     linear-gradient(var(--kartu-latar), var(--kartu-latar)) padding-box,
     var(--bingkai-gradien-aksen) border-box;
   border-radius: var(--radius-panel);
@@ -1428,6 +1605,11 @@ textarea[aria-invalid="true"] {
 .kaki-daftar a:hover {
   color: var(--warna-aksen-terang);
   text-decoration: underline;
+}
+
+/* Halaman yang sedang dibuka: teks kuat, supaya posisi pembaca terlihat. */
+.kaki-daftar a[aria-current="page"] {
+  color: var(--warna-teks-kuat);
 }
 
 @media (min-width: 48rem) {

@@ -74,29 +74,6 @@ export function FormCek() {
     <div className="alat" id="kotak-cek">
       <div className="alat-isi">
         <form className="form-cek" onSubmit={jalankanCek} noValidate>
-          <div role="group" aria-labelledby={idJudulContoh} className="grup-contoh">
-            <p id={idJudulContoh} className="judul-contoh">
-              {JUDUL_CONTOH}
-            </p>
-            <ul className="daftar-contoh">
-              {CONTOH.map((c) => (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    className="tombol tombol-kedua tombol-kecil"
-                    disabled={memuat || ocrSibuk}
-                    onClick={() => {
-                      setTeks(c.teks);
-                      setGalat(null);
-                    }}
-                  >
-                    {c.nama}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <label htmlFor={idKotak} className="label-kotak">
             Tempel teks lowongan di sini
           </label>
@@ -119,17 +96,6 @@ export function FormCek() {
             {angka.format(panjang)} / {angka.format(PANJANG_MAKS)} karakter
           </p>
 
-          <UnggahScreenshot
-            teks={teks}
-            onSibuk={setOcrSibuk}
-            onTeks={(hasilOcr) => {
-              // Hasil OCR menggantikan isi kotak dan tidak dipotong; pengguna memeriksanya dulu.
-              setTeks(hasilOcr);
-              setGalat(null);
-              kotak.current?.focus();
-            }}
-          />
-
           {galat && (
             <p id={idGalat} className="galat" role="alert">
               {galat}
@@ -142,6 +108,47 @@ export function FormCek() {
           <p className="disclaimer">
             {DISCLAIMER_PRIVASI} <Link href="/cara-kerja">{TAUTAN_KE_CARA_KERJA}</Link>
           </p>
+
+          {/* Jalur lain di bawah tombol Cek, supaya kotak tempel dan Cek tetap
+              di layar pertama 360 × 640 (surface brief). */}
+          <div className="jalur-lain">
+            <UnggahScreenshot
+              teks={teks}
+              onSibuk={setOcrSibuk}
+              onTeks={(hasilOcr) => {
+                // Hasil OCR menggantikan isi kotak dan tidak dipotong; pengguna memeriksanya dulu.
+                setTeks(hasilOcr);
+                setGalat(null);
+                kotak.current?.focus();
+              }}
+            />
+
+            <div role="group" aria-labelledby={idJudulContoh} className="grup-contoh">
+              <p id={idJudulContoh} className="judul-contoh">
+                {JUDUL_CONTOH}
+              </p>
+              <ul className="daftar-contoh">
+                {CONTOH.map((c) => (
+                  <li key={c.id}>
+                    <button
+                      type="button"
+                      className="tombol tombol-kedua tombol-kecil"
+                      disabled={memuat || ocrSibuk}
+                      onClick={() => {
+                        setTeks(c.teks);
+                        setGalat(null);
+                        // Contoh ada di bawah tombol Cek: bawa kotak tempel ke layar
+                        // supaya pengguna melihat teks yang baru masuk.
+                        kotak.current?.focus();
+                      }}
+                    >
+                      {c.nama}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </form>
 
         <div aria-live="polite" className="wadah-hasil">

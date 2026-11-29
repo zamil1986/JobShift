@@ -10,6 +10,12 @@ export const LEWATI_KE_CEK = "Langsung ke kotak cek";
 export const NAV_CARA_KERJA = "Cara kerja";
 export const NAV_CEK_SEKARANG = "Cek sekarang";
 export const NAV_SUDAH_TELANJUR = "Sudah telanjur?";
+export const NAV_MODUS = "Modus penipuan";
+export const NAV_MENU = "Menu";
+
+/** Pengantar halaman /modus. */
+export const PENGANTAR_MODUS =
+  "Kenali polanya sebelum kamu membalas pesan. Setiap hasil cek menyebut modus mana yang paling cocok dengan teks yang kamu tempel.";
 
 export const JUDUL_CARA_KERJA = "Cara kerja";
 export const PENGANTAR_CARA_KERJA =

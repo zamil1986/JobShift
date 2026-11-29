@@ -7,23 +7,54 @@ import type { NamaIkonFitur } from "./salinan-beranda";
 
 type PropsSvg = { className?: string };
 
-/** Tanda JobShift: gelembung pesan dengan centang, karena yang dicek adalah pesan. */
+/**
+ * Tanda JobShift: kaca pembesar bercentang di depan tas kerja, digambar ulang
+ * dari logo resmi supaya tajam di semua ukuran. Garis memakai `currentColor`
+ * (gelap di latar terang, terang di latar gelap); centang selalu hijau merek.
+ */
 export function TandaJobShift({ className }: PropsSvg) {
   return (
-    <svg className={className} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <svg className={className} viewBox="0 0 320 232" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M163 44V27a12 12 0 0 1 12-12h59a12 12 0 0 1 12 12v17" strokeWidth="15" />
+        <path d="M150 52h137a14 14 0 0 1 14 14v121a14 14 0 0 1-14 14H205" strokeWidth="17" />
+        <path d="M84 201h63" strokeWidth="17" />
+        <path d="M170 124l26 8 104-32" strokeWidth="12" />
+        <circle cx="82" cy="105" r="70" strokeWidth="19" />
+        <path d="M133 160l59 59" strokeWidth="20" />
+      </g>
+      <rect x="186" y="117" width="28" height="34" rx="6" fill="currentColor" />
       <path
-        d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H14l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
-        fill="var(--warna-aksen)"
-      />
-      <path
-        d="m10.5 14.5 3.5 3.5 7.5-8"
+        d="M44 106l25 25 52-53"
         fill="none"
-        stroke="var(--warna-teks-kuat)"
-        strokeWidth="2.5"
+        stroke="var(--hijau-merek)"
+        strokeWidth="15"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+/**
+ * Logo lengkap: tanda dan kata "JOBSHIFT" (Montserrat 700, "SHIFT" hijau).
+ * Nama tetap dibacakan "JobShift"; huruf kapital hanya lewat CSS.
+ */
+export function LogoJobShift({ slogan = false }: { slogan?: boolean }) {
+  return (
+    <>
+      <TandaJobShift className="logo-tanda" />
+      <span className="logo-teks">
+        <span className="logo-kata">
+          Job<span className="logo-shift">Shift</span>
+        </span>
+        {slogan && (
+          <span className="logo-slogan" aria-hidden="true">
+            Job verification
+          </span>
+        )}
+      </span>
+    </>
   );
 }
 
@@ -116,6 +147,16 @@ export function IlustrasiLangkah({ urutan }: { urutan: number }) {
   return (
     <svg className="ilustrasi-langkah" viewBox="0 0 160 130" aria-hidden="true" focusable="false">
       {ILUSTRASI_LANGKAH[urutan]}
+    </svg>
+  );
+}
+
+/** Ikon tombol pilih screenshot: bingkai gambar dengan panah naik. */
+export function IkonUnggah({ className }: PropsSvg) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+      <path {...garis} d="M20 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3" />
+      <path {...garis} d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" />
     </svg>
   );
 }
