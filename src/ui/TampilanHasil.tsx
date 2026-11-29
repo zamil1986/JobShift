@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { HasilCek, Langkah } from "@/cek/tipe";
+import type { HasilCek, Label, Langkah } from "@/cek/tipe";
 import {
   CATATAN_AI_TIDAK_TERSEDIA,
   JUDUL_LANGKAH,
@@ -46,7 +46,7 @@ export function TampilanHasil({ hasil, teks }: Props) {
 
       <p className={`label label-${hasil.label}`}>
         <span className="label-ikon" aria-hidden="true">
-          {label.ikon}
+          <IkonLabel label={hasil.label} />
         </span>
         <span className="label-kata">{label.kata}</span>
         <span className="label-skor">Skor {hasil.skor} dari 100</span>
@@ -58,25 +58,31 @@ export function TampilanHasil({ hasil, teks }: Props) {
         </p>
       )}
 
-      <p>{hasil.penjelasan}</p>
+      <p className="penjelasan-hasil">{hasil.penjelasan}</p>
 
-      {hasil.catatanAI && <p className="disclaimer">{CATATAN_AI_TIDAK_TERSEDIA}</p>}
+      {hasil.catatanAI && <p className="catatan-ai">{CATATAN_AI_TIDAK_TERSEDIA}</p>}
 
       {hasil.modus.length > 0 && (
-        <p>
-          <span className="modus-judul">Modus yang cocok: </span>
+        <div className="modus-blok">
+          <span className="modus-judul">Modus yang cocok:</span>
           {/* `modus` sudah urut jumlah bobot; elemen pertama adalah Modus terkuat. */}
-          {hasil.modus.map((m) => TAMPILAN_MODUS[m]).join(", ")}
-        </p>
+          <ul className="modus-daftar">
+            {hasil.modus.map((m) => (
+              <li key={m} className="modus-pil">
+                {TAMPILAN_MODUS[m]}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       {hasil.tandaBahaya.length > 0 && (
-        <section aria-labelledby="judul-tanda-bahaya">
+        <section className="bagian-hasil" aria-labelledby="judul-tanda-bahaya">
           <h3 id="judul-tanda-bahaya">Tanda bahaya</h3>
-          <ul className="daftar">
+          <ul className="daftar daftar-tanda-bahaya">
             {hasil.tandaBahaya.map((t) => (
               <li key={`${t.rentang[0]}-${t.rentang[1]}-${t.alasan}`}>
-                {t.alasan}
+                <span>{t.alasan}</span>
                 <q className="kutipan">{t.kutipan}</q>
               </li>
             ))}
@@ -85,7 +91,7 @@ export function TampilanHasil({ hasil, teks }: Props) {
       )}
 
       {hasil.tandaBahayaTersirat.length > 0 && (
-        <section aria-labelledby="judul-tersirat">
+        <section className="bagian-hasil" aria-labelledby="judul-tersirat">
           <h3 id="judul-tersirat">Yang tidak disebutkan di teks</h3>
           <ul className="daftar">
             {hasil.tandaBahayaTersirat.map((t) => (
@@ -95,26 +101,26 @@ export function TampilanHasil({ hasil, teks }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="judul-langkah">
+      <section className="bagian-hasil" aria-labelledby="judul-langkah">
         <h3 id="judul-langkah">{JUDUL_LANGKAH}</h3>
         <DaftarLangkah langkah={[...hasil.langkahAman.umum, ...hasil.langkahAman.spesifik]} />
       </section>
 
       {hasil.langkahDarurat && (
-        <section aria-labelledby="judul-darurat">
+        <section className="bagian-hasil kotak-darurat" aria-labelledby="judul-darurat">
           <h3 id="judul-darurat">{JUDUL_LANGKAH_DARURAT}</h3>
-          <section aria-labelledby="judul-sudah-transfer">
+          <section className="darurat-grup" aria-labelledby="judul-sudah-transfer">
             <h4 id="judul-sudah-transfer">{JUDUL_SUDAH_TRANSFER}</h4>
             <DaftarLangkah langkah={hasil.langkahDarurat.sudahTransfer} />
           </section>
-          <section aria-labelledby="judul-sudah-kirim-data">
+          <section className="darurat-grup" aria-labelledby="judul-sudah-kirim-data">
             <h4 id="judul-sudah-kirim-data">{JUDUL_SUDAH_KIRIM_DATA}</h4>
             <DaftarLangkah langkah={hasil.langkahDarurat.sudahKirimData} />
           </section>
         </section>
       )}
 
-      <section aria-labelledby="judul-teks">
+      <section className="bagian-hasil" aria-labelledby="judul-teks">
         <h3 id="judul-teks">Teks yang dicek</h3>
         {hasil.tandaBahaya.length > 0 && (
           <p className="petunjuk-sorotan">Kalimat yang menjadi tanda bahaya diberi tanda di bawah ini.</p>
@@ -124,6 +130,61 @@ export function TampilanHasil({ hasil, teks }: Props) {
 
       <p className="tagline-hasil">{TAGLINE}</p>
     </article>
+  );
+}
+
+function IkonLabel({ label }: { label: Label }) {
+  if (label === "risiko_rendah") {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </svg>
+    );
+  }
+  if (label === "waspada") {
+    return (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="m15 9-6 6" />
+      <path d="m9 9 6 6" />
+    </svg>
   );
 }
 
