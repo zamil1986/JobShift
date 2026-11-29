@@ -15,7 +15,7 @@ Struktur (29 Nov 2026, atas permintaan pengguna karena beranda terlalu panjang):
 
 THESIS: Standar kategori, dikerjakan setara Open React Template: landing SaaS gelap. Satu perbedaan yang tidak bisa ditawar: produk di hero bukan video atau foto, melainkan alat cek yang benar-benar berfungsi.
 
-OWN-WORLD: Latar navy sangat gelap dengan cahaya navy kabur di atas dan di bawah. Judul bergradien abu-hijau yang berkilau pelan. Warna dari logo resmi (navy dan hijau), menggantikan indigo atas permintaan pengguna (29 Nov 2026, "Ubah ke navy-hijau"). Kartu gelap berbingkai gradien halus dengan sorotan yang mengikuti kursor. Tombol hijau bergradien (teks navy gelap) dengan kilap dalam, tombol kedua abu gelap berbingkai. Huruf sans sistem rapat. Warna Label: biru, kuning, dan merah pastel di atas tint gelap.
+OWN-WORLD: Latar navy sangat gelap dengan cahaya navy kabur di atas dan di bawah. Judul bergradien abu-hijau yang berkilau pelan. Warna dari logo resmi (navy dan hijau), menggantikan indigo atas permintaan pengguna (29 Nov 2026, "Ubah ke navy-hijau"). Kartu gelap berbingkai gradien halus dengan sorotan yang mengikuti kursor. Tombol hijau bergradien (teks navy gelap) dengan kilap dalam, tombol kedua abu gelap berbingkai. Huruf DM Sans rapat. Warna Label: biru, kuning, dan merah pastel di atas tint gelap.
 
 STORY: Pengunjung paham dalam satu layar bahwa JobShift memeriksa pesan lowongan sebelum mereka membayar. Mereka percaya karena alasan ditunjuk di kalimat mereka sendiri, statistik diberi sumber, dan kanal resmi disebut. Lalu mereka menempel teks dan menekan Cek.
 
