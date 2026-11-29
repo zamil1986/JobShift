@@ -29,5 +29,7 @@ Belum terpenuhi:
 
 - Kriteria 3 (tampilan di Chrome Android, Safari iOS, dan Firefox desktop): menunggu uji HP di [audit-m3/nadine.md](../audit-m3/nadine.md) dan ukuran Firefox di tiket 18.
 - Kriteria 4 (20 percobaan p95 lewat data seluler): menunggu [audit-m3/naja.md](../audit-m3/naja.md).
-- Kriteria 6 (pembekuan, commit Set test, eval sekali): menunggu konfirmasi pembekuan dan `GROQ_API_KEY` di `.env.local` untuk menjalankan eval.
+- Kriteria 6: eval Set test belum dijalankan, menunggu `GROQ_API_KEY` di `.env.local`.
+
+**Pembekuan Aturan (Zamil, 29 November 2026):** Zamil menyatakan di chat bahwa Zamil dan Daniel sepakat tidak ada lagi perubahan Aturan. Commit pembekuan: `main` `bc66cb4` (`bc66cb4db7549147aa33d6467cb1823775af5d87`). Set test di-commit sesudahnya di `384c63d` (tiket 02).
 
